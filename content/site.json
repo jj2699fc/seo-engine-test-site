@@ -1,0 +1,15 @@
+{
+  "url": "https://jj2699fc.github.io/seo-engine-test-site",
+  "name": "霧川散步",
+  "tagline": "用雙腳認識一座虛構的城市",
+  "description": "霧川散步指南整理霧川市 12 條散步路線，附距離、坡度、休息點與最佳時段，全部內容為虛構示範。",
+  "author": "霧川散步編輯部",
+  "organization": "霧川散步編輯部",
+  "language": "zh-Hant-TW",
+  "postsPerPage": 6,
+  "updated": {
+    "home": "2026-11-20",
+    "about": "2026-10-01",
+    "faq": "2026-11-05"
+  }
+}

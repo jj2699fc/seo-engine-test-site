@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { render } from 'astro:content';
+import { site, abs, getPage, getPostPages, listPath } from '../lib/site';
+
+const home = await getPage('home');
+const { Content } = await render(home);
+const pages = await getPostPages();
+const jsonld = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'WebSite',
+		name: site.name,
+		url: abs('/'),
+		description: home.data.description,
+		inLanguage: site.language,
+		publisher: { '@type': 'Organization', name: site.organization },
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Organization',
+		name: site.organization,
+		url: abs('/'),
+	},
+];
+---
+
+<Base title={home.data.title} description={home.data.description} path="/" jsonld={jsonld}>
+	<h1>{home.data.title}</h1>
+	<Content />
+	<PostList posts={pages[0] ?? []} />
+	<nav class="pagination" aria-label="文章列表">
+		{pages.map((_, i) => <a href={listPath(i + 1)}>文章列表第 {i + 1} 頁</a>)}
+	</nav>
+</Base>

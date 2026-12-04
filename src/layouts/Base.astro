@@ -1,0 +1,61 @@
+---
+import '../../content/style.css';
+import { site, abs, NOINDEX, ogImage, imageFor } from '../lib/site';
+
+interface Props {
+	title: string;
+	description: string;
+	path?: string; // 本頁路徑；404 不給
+	noindex?: boolean;
+	ogType?: string;
+	image?: string; // og:image 絕對網址
+	jsonld?: unknown[];
+}
+const { title, description, path, noindex = false, ogType = 'website', jsonld = [] } = Astro.props;
+const image = Astro.props.image ?? (await ogImage(imageFor('images/walk-01.jpg')));
+const robots = noindex || NOINDEX;
+const url = path ? abs(path) : undefined;
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{robots && <meta name="robots" content="noindex" />}
+		{url && <link rel="canonical" href={url} />}
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="alternate" type="application/rss+xml" title={site.name} href={abs('/rss.xml')} />
+		<meta property="og:site_name" content={site.name} />
+		<meta property="og:locale" content="zh_TW" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		{url && <meta property="og:url" content={url} />}
+		<meta property="og:type" content={ogType} />
+		<meta property="og:image" content={image} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={image} />
+		{jsonld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
+	</head>
+	<body>
+		<header class="site-header">
+			<div><a href="/">{site.name}</a></div>
+			<nav aria-label="主選單">
+				<a href="/">首頁</a>
+				<a href="/posts/">文章</a>
+				<a href="/faq/">FAQ</a>
+				<a href="/about/">關於</a>
+			</nav>
+		</header>
+		<main>
+			<slot />
+		</main>
+		<footer class="site-footer">
+			<p>© {site.organization}・{site.tagline}・<a href="/rss.xml">RSS</a></p>
+		</footer>
+	</body>
+</html>

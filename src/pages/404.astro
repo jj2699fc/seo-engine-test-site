@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import { getPage } from '../lib/site';
+const page = await getPage('notfound');
+const { Content } = await render(page);
+---
+
+<Base title={page.data.title} description={page.data.description} noindex>
+	<h1>{page.data.title}</h1>
+	<Content />
+</Base>

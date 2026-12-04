@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import faq from '../../content/faq.json';
+const items = faq.items as [string, string][];
+const jsonld = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+	},
+];
+---
+
+<Base title={faq.title} description={faq.description} path="/faq/" jsonld={jsonld}>
+	<h1>{faq.title}</h1>
+	{items.map(([q, a]) => (
+		<section>
+			<h2>{q}</h2>
+			<p>{a}</p>
+		</section>
+	))}
+</Base>

@@ -1,0 +1,12 @@
+---
+import ListPage from '../../../components/ListPage.astro';
+import { getPostPages } from '../../../lib/site';
+
+export async function getStaticPaths() {
+	const pages = await getPostPages();
+	return pages.slice(1).map((posts, i) => ({ params: { n: String(i + 2) }, props: { posts, n: i + 2, total: pages.length } }));
+}
+const { posts, n, total } = Astro.props;
+---
+
+<ListPage n={n} total={total} posts={posts} />

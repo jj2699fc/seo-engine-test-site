@@ -1,0 +1,23 @@
+{
+  "name": "astro-seo-starter",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "lint": "node scripts/lint-content.mjs",
+    "build": "node scripts/lint-content.mjs && astro build",
+    "check": "node scripts/check-all.mjs",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  },
+  "private": true,
+  "devDependencies": {
+    "node-html-parser": "9.0.10"
+  }
+}

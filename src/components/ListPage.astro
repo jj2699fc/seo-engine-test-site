@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from './PostList.astro';
+import { site, listPath, type Post } from '../lib/site';
+interface Props { n: number; total: number; posts: Post[] }
+const { n, total, posts } = Astro.props;
+const title = n === 1 ? `文章列表｜${site.name}` : `文章列表（第 ${n} 頁）｜${site.name}`;
+const description = `${site.name}的散步路線文章列表第 ${n} 頁（共 ${total} 頁）：${posts.map((p) => p.data.title.split('：')[0]).join('、')}。`;
+---
+
+<Base title={title} description={description} path={listPath(n)}>
+	<h1>{n === 1 ? '文章列表' : `文章列表（第 ${n} 頁）`}</h1>
+	<PostList posts={posts} />
+	<nav class="pagination" aria-label="分頁">
+		{n > 1 && <a href={listPath(n - 1)} rel="prev">← 上一頁</a>}
+		<span>第 {n} / {total} 頁</span>
+		{n < total && <a href={listPath(n + 1)} rel="next">下一頁 →</a>}
+	</nav>
+</Base>

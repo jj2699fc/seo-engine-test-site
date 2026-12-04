@@ -1,0 +1,7 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import { getPostPages } from '../../lib/site';
+const pages = await getPostPages();
+---
+
+<ListPage n={1} total={pages.length} posts={pages[0] ?? []} />

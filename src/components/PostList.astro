@@ -1,0 +1,15 @@
+---
+import { postPath, type Post } from '../lib/site';
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+---
+
+<ul class="post-list">
+	{posts.map((p) => (
+		<li>
+			<h2><a href={postPath(p)}>{p.data.title}</a></h2>
+			<p class="meta">發佈：<time datetime={p.data.date}>{p.data.date}</time>　更新：<time datetime={p.data.updated}>{p.data.updated}</time></p>
+			<p>{p.data.description}</p>
+		</li>
+	))}
+</ul>
